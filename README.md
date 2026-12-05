@@ -1,4 +1,4 @@
-# VIC-20 Blitz (1981) — Web, macOS & Windows Ports
+# VIC-20 Blitz (1981) — Web, macOS, Windows & webOS TV Ports
 
 A reverse-engineered recreation of the legendary 1981 Commodore VIC-20 classic **Blitz** (written by Simon N. Taylor, published by Commodore UK / Taysoft).
 
@@ -6,10 +6,11 @@ A reverse-engineered recreation of the legendary 1981 Commodore VIC-20 classic *
   <img src="screenshot.png" alt="VIC Blitz Gameplay Screenshot" width="720">
 </p>
 
-This repository contains a standalone browser edition and two native ports; no emulator is required:
+This repository contains a standalone browser edition, two native ports and a TV package; no emulator is required:
 * **Web (HTML/CSS/JavaScript)**: Responsive browser game in [`HTML/`](HTML/). Play it online at **https://blitz-vic20.vercel.app**, or open `HTML/index.html` directly; no build or server is needed. The page is just the game canvas, scales to fit phones in portrait and landscape, and shakes the screen on a crash.
 * **macOS (AppKit / Swift)**: Runs on Apple Silicon (arm64) and Intel (x86_64) Macs. Pre-built bundle: [`macOS/VIC Blitz.app`](macOS/VIC%20Blitz.app).
 * **Windows (Win32 / C)**: Pure native 64-bit Windows GUI executable with GDI graphics and WaveOut audio. Pre-built executable: [`Windows/VIC_Blitz.exe`](Windows/VIC_Blitz.exe).
+* **webOS TV (LG)**: Sideloadable `.ipk` wrapping the browser edition, built by [`webOS/build.sh`](webOS/build.sh). Runs on 2021+ LG TVs via Developer Mode or Homebrew Channel; see [`webOS/README.md`](webOS/README.md).
 
 ---
 
@@ -37,6 +38,10 @@ This repository contains a standalone browser edition and two native ports; no e
   - <kbd>Esc</kbd>: Exit to Title Menu
   - <kbd>M</kbd>: Toggle between Full Color and Monochrome Green/Black modes
   - <kbd>+</kbd> / <kbd>-</kbd>: Adjust game speed in real time
+* **LG TV Remote** (webOS build):
+  - <kbd>OK</kbd> / <kbd>Down</kbd> / <kbd>Play</kbd> / <kbd>Red</kbd>: Drop bomb / Start game
+  - <kbd>Back</kbd>: Exit to Title Menu, then exit the app
+  - <kbd>Green</kbd>: Toggle color mode; <kbd>Yellow</kbd> / <kbd>Blue</kbd>: Adjust speed
 
 ---
 
@@ -77,6 +82,15 @@ This repository contains a standalone browser edition and two native ports; no e
 │   ├── app.ico             # Windows multi-resolution icon (16x16 to 256x256)
 │   ├── build.sh            # MinGW-w64 cross-compilation script (macOS/Linux)
 │   └── build.bat           # Windows command prompt build script (GCC/MinGW)
+│
+├── webOS/                  # Sideloadable LG webOS TV Package
+│   ├── appinfo.json        # webOS manifest (id, entry page, icons, splash)
+│   ├── icon.png            # 80x80 launcher icon
+│   ├── largeIcon.png       # 130x130 large launcher icon
+│   ├── splash.png          # 1920x1080 launch screen
+│   ├── build.sh            # Builds build/com.vicblitz.webos_1.0.0_all.ipk
+│   ├── tools/make_art.py   # Regenerates the icons and splash (no dependencies)
+│   └── README.md           # Build, Developer Mode and Homebrew install steps
 │
 └── tools/                  # Reverse-Engineering Utilities
     ├── blitz.prg           # Original 1981 Commodore VIC-20 PRG tape dump
@@ -137,6 +151,23 @@ build.bat
 # On macOS: brew install mingw-w64
 cd Windows
 ./build.sh
+```
+
+---
+
+### webOS TV (LG)
+
+Build the sideloadable package (no SDK required):
+```sh
+cd webOS
+./build.sh
+# build/com.vicblitz.webos_1.0.0_all.ipk
+```
+
+Install it over Developer Mode or the Homebrew Channel; the full walkthrough is in [`webOS/README.md`](webOS/README.md). With the official CLI registered to the TV:
+```sh
+ares-install -d tv build/com.vicblitz.webos_1.0.0_all.ipk
+ares-launch -d tv com.vicblitz.webos
 ```
 
 ---

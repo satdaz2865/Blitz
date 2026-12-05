@@ -6,3 +6,4 @@ macOS/VIC Blitz
 *.swp
 .vercel
 .aider*
+webOS/build/

@@ -1,0 +1,14 @@
+{
+  "id": "com.vicblitz.webos",
+  "version": "1.0.0",
+  "vendor": "VIC Blitz",
+  "type": "web",
+  "main": "index.html",
+  "title": "VIC Blitz",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#000000",
+  "splashBackground": "splash.png",
+  "disableBackHistoryAPI": true,
+  "requiredACG": []
+}

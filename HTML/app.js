@@ -29,7 +29,7 @@
   }
 
   try {
-    const storedBest = Number.parseInt(localStorage.getItem('blitz-best-score') ?? '0', 10);
+    const storedBest = Number.parseInt(localStorage.getItem('blitz-best-score'), 10);
     if (Number.isFinite(storedBest) && storedBest > 0) game.setBestScore(storedBest);
   } catch (error) {
     showStorageError(error);
@@ -192,7 +192,7 @@
 
         const glyphOffset = code * 8;
         for (let glyphRow = 0; glyphRow < 8; glyphRow++) {
-          const bits = glyph[glyphOffset + glyphRow] ?? 0;
+          const bits = glyph[glyphOffset + glyphRow] || 0;
           for (let glyphCol = 0; glyphCol < 8; glyphCol++) {
             if ((bits & (0x80 >> glyphCol)) === 0) continue;
             context.fillStyle = reverse ? palette[game.bgColor % palette.length] : foreground;
@@ -270,19 +270,30 @@
     updateReadouts();
   }
 
+  // webOS TV remotes report keyCode rather than key: OK 13, Down 40, Play 415,
+  // Red 403, Green 404, Yellow 405, Blue 406, Back 461.
+  const fireKeyCodes = [13, 40, 403, 415];
+
   window.addEventListener('keydown', (event) => {
-    if ([' ', 'Enter', 'ArrowDown', 'F1'].includes(event.key) || event.code === 'F1' || event.keyCode === 112) {
+    if ([' ', 'Enter', 'ArrowDown', 'F1'].includes(event.key) || event.code === 'F1' || event.keyCode === 112 || fireKeyCodes.includes(event.keyCode)) {
       event.preventDefault();
       fire();
-    } else if (event.key === 'Escape') {
+    } else if (event.key === 'Escape' || event.keyCode === 461) {
+      event.preventDefault();
+      // On a TV, Back at the title or game-over screen leaves the app (the Home
+      // button always works too). In a browser only Escape reaches this branch.
+      if (event.keyCode === 461 && (game.state === 'title' || game.state === 'gameOver')) {
+        window.close();
+        return;
+      }
       game.showTitleScreen();
       render();
       updateReadouts();
-    } else if (event.key.toLowerCase() === 'm') {
+    } else if (event.key.toLowerCase() === 'm' || event.keyCode === 404) {
       toggleDisplay();
-    } else if (event.key === '+' || event.key === '=') {
+    } else if (event.key === '+' || event.key === '=' || event.keyCode === 405) {
       changeSpeed(1);
-    } else if (event.key === '-') {
+    } else if (event.key === '-' || event.keyCode === 406) {
       changeSpeed(-1);
     }
   });
