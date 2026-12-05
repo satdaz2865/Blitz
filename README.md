@@ -10,6 +10,7 @@ This repository contains a standalone browser edition, two native ports and a TV
 * **Web (HTML/CSS/JavaScript)**: Responsive browser game in [`HTML/`](HTML/). Play it online at **https://blitz-vic20.vercel.app**, or open `HTML/index.html` directly; no build or server is needed. The page is just the game canvas, scales to fit phones in portrait and landscape, and shakes the screen on a crash.
 * **macOS (AppKit / Swift)**: Runs on Apple Silicon (arm64) and Intel (x86_64) Macs. Pre-built bundle: [`macOS/VIC Blitz.app`](macOS/VIC%20Blitz.app).
 * **Windows (Win32 / C)**: Pure native 64-bit Windows GUI executable with GDI graphics and WaveOut audio. Pre-built executable: [`Windows/VIC_Blitz.exe`](Windows/VIC_Blitz.exe).
+* **Android TV (Java / Canvas)**: Native leanback game for the NVIDIA Shield and other Android TV boxes, with remote and gamepad controls. Source and APK build instructions in [`AndroidTV/`](AndroidTV/).
 * **webOS TV (LG)**: Sideloadable `.ipk` wrapping the browser edition, built by [`webOS/build.sh`](webOS/build.sh). Runs on 2021+ LG TVs via Developer Mode or Homebrew Channel; see [`webOS/README.md`](webOS/README.md).
 
 ---
@@ -132,6 +133,23 @@ cd macOS
 ./build.sh
 open "VIC Blitz.app"
 ```
+
+---
+
+### Android TV
+
+Requires JDK 21 and the Android SDK (see `AndroidTV/local.properties`):
+
+```bash
+cd AndroidTV
+JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew :app:assembleDebug
+adb connect <shield-ip>:5555
+adb -s <shield-ip>:5555 install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Controls: OK/A drops bombs and starts a game, D-pad left/right changes the
+speed, START or BACK pauses, and BACK steps back to the title screen and
+then exits. Details in [`AndroidTV/README.md`](AndroidTV/README.md).
 
 ---
 
